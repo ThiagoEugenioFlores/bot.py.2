@@ -1,0 +1,27 @@
+import discord
+from discord.ext  import commands 
+# La variable intents almacena los privilegios del bot
+intents = discord.Intents.default()
+# Activar el privilegio de lectura de mensajes
+intents.message_content = True
+# Crear un bot en la variable cliente y transferirle los privilegios
+client = discord.Client(intents=intents)
+
+@client.event
+async def on_ready():
+    print(f'Hemos iniciado sesión como {client.user}')
+
+@client.event
+async def on_message(message):
+
+    if message.content.startswith('$¿Qué podemos hacer en contra del calentamiento global?'):
+        await message.channel.send("Reducir nuestro consumo y practicar las 3R (reducir, reutilizar, reciclar)")
+    elif message.content.startswith('$¿Qué es el calentamiento global?'):
+        await message.channel.send("aumento de la temperatura de la Tierra debido a gases que atrapan el calor en la atmósfera, como el dióxido de carbono")
+    if message.content.startswith('$¿Qué materiales tenemos que reciclar para estar en contra del calentamiento global?'):
+        await message.channel.send ("plástico, papel, cartón, vidrio y aluminio")
+    if message.content.startswith('$¿Cómo afecta el calentamiento global?'):
+        await message.channel.send ("genera fenómenos meteorológicos extremos como olas de calor, sequías e inundaciones")
+    
+
+client.run("")
